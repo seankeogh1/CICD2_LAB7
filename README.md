@@ -25,3 +25,26 @@ What is the difference between a producer, a queue and a consumer?
 
  In your own words, what does an event loop do while an async function is awaiting a network operation?
  - it runs other work while the function waits fot a certain response.
+
+
+ ***********************Lab8******************************
+
+   •  What is the difference between two consumers sharing one queue and two subscriber queues bound to a fanout exchange? 
+   With a shared queue the workers share the workload so each message would be delivered to one worker. with fanout each get their own copy of the same event.
+
+   •  When Analytics was stopped, what happened to its Ready count and to Notification processing?
+   When i published 203 Notification processed it ibut the analytics copy waited in lab8.analytics then its ready count increased to 1. When I restarted analytics it processed and acknowledged the message.
+
+•  What is the difference between order.* and order.#? Give an example that matches one but not the other. 
+* means only one dot seperated word where # is more than one , for example order.created is order.* and order.created.online is order.#
+
+•  Why did the event_listener.py program work for different queues without new Python code?
+
+The script takes the queue name as its command line argument that means the same code can subscribe to any queue i specify.
+
+•  What is a poison message, and why does dead lettering require a configured route?
+
+A poison message fails processing. dead lettering needs a configured route so it knows where to send a rejected message without re queuing
+
+![alt text](image-1.png)
+![alt text](image-2.png)
